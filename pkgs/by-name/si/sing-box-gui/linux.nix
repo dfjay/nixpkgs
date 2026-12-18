@@ -21,6 +21,7 @@
   copyDesktopItems,
   systemd,
   xdg-utils,
+  nixosTests,
 }:
 let
   inherit (sing-box) version;
@@ -198,6 +199,8 @@ stdenvNoCC.mkDerivation {
 
     runHook postInstallCheck
   '';
+
+  passthru.tests = { inherit (nixosTests) sing-box-gui; };
 
   meta = meta // {
     description = "Official sing-box client for Linux (SFL)";
