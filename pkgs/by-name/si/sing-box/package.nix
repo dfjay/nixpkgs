@@ -18,7 +18,7 @@ assert lib.assertMsg (
 ) "Dynamic linking to cronet-go is only available on Linux.";
 buildGoModule (finalAttrs: {
   pname = "sing-box";
-  # NOTE: also update cronet-go
+  # NOTE: also update cronet-go and the clients/desktop revision in sing-box-gui
   version = "1.14.8";
 
   __structuredAttrs = true;
